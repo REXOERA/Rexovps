@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REXOVPS | Cloud Hosting</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#09070f;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292033}
+.logo{font-size:27px;font-weight:900;color:#bd82ff}
+nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:90px 20px 65px}
+.hero h1{font-size:clamp(36px,7vw,65px);margin-bottom:18px}
+.hero h1 span{color:#b77aff}
+.hero p{color:#aaa;line-height:1.7}
+.btn{display:inline-block;margin-top:25px;padding:14px 27px;background:#a855f7;color:white;text-decoration:none;border-radius:9px;font-weight:bold}
+section{padding:45px 7%}
+.heading{text-align:center;font-size:32px;margin-bottom:35px}
+.heading span{color:#b77aff}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#15101f;border:1px solid #38254e;padding:25px;border-radius:15px}
+.card h3{font-size:22px;margin-bottom:12px}
+.price{font-size:30px;font-weight:bold;color:#c18bff;margin-bottom:20px}
+.card p{padding:9px 0;color:#ccc;border-bottom:1px solid #292033}
+.card a{display:block;text-align:center;background:#9b4de0;padding:12px;margin-top:22px;border-radius:8px;color:white;text-decoration:none}
+.card a:hover,.btn:hover{background:#7e35c2}
+footer{text-align:center;padding:35px;color:#888;border-top:1px solid #292033}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">REXO<span>VPS</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#plans">Plans</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Your Cloud.<br><span>Your Control.</span></h1>
+<p>Powerful VPS Hosting with simple server management.<br>Choose your perfect cloud server.</p>
+<a href="#plans" class="btn">Explore VPS Plans</a>
+</div>
+
+<section id="plans">
+<h2 class="heading">Choose Your <span>VPS Plan</span></h2>
+<div class="plans">
+<div class="card">
+<h3>FREE</h3>
+<div class="price">₹0/month</div>
+<p>2 CPU Cores</p><p>4 GB RAM</p><p>40 GB SSD</p>
+<a href="#about">Get Started</a>
+</div>
+<div class="card">
+<h3>STANDARD</h3>
+<div class="price">₹299/month</div>
+<p>4 CPU Cores</p><p>8 GB RAM</p><p>80 GB SSD</p>
+<a href="#about">Choose Plan</a>
+</div>
+<div class="card">
+<h3>HIGH</h3>
+<div class="price">₹599/month</div>
+<p>8 CPU Cores</p><p>32 GB RAM</p><p>240 GB SSD</p>
+<a href="#about">Choose Plan</a>
+</div>
+<div class="card">
+<h3>PREMIUM</h3>
+<div class="price">₹999/month</div>
+<p>16 CPU Cores</p><p>64 GB RAM</p><p>500 GB SSD</p>
+<a href="#about">Choose Plan</a>
+</div>
+</div>
+</section>
+
+<section id="about">
+<h2 class="heading">About <span>REXOVPS</span></h2>
+<p style="text-align:center;color:#aaa;line-height:1.8">
+Next-generation cloud hosting platform.<br>
+Your servers, your control, your freedom.
+</p>
+</section>
+
+<footer>© 2026 REXOVPS. All rights reserved.</footer>
+</body>
+</html>
