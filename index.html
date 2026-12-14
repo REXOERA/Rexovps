@@ -4,85 +4,326 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REXOVPS | Cloud Hosting</title>
+<title>REXOVPS - Cloud Hosting</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#09070f;color:white;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292033}
-.logo{font-size:27px;font-weight:900;color:#bd82ff}
-nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{text-align:center;padding:90px 20px 65px}
-.hero h1{font-size:clamp(36px,7vw,65px);margin-bottom:18px}
-.hero h1 span{color:#b77aff}
-.hero p{color:#aaa;line-height:1.7}
-.btn{display:inline-block;margin-top:25px;padding:14px 27px;background:#a855f7;color:white;text-decoration:none;border-radius:9px;font-weight:bold}
-section{padding:45px 7%}
-.heading{text-align:center;font-size:32px;margin-bottom:35px}
-.heading span{color:#b77aff}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#15101f;border:1px solid #38254e;padding:25px;border-radius:15px}
-.card h3{font-size:22px;margin-bottom:12px}
-.price{font-size:30px;font-weight:bold;color:#c18bff;margin-bottom:20px}
-.card p{padding:9px 0;color:#ccc;border-bottom:1px solid #292033}
-.card a{display:block;text-align:center;background:#9b4de0;padding:12px;margin-top:22px;border-radius:8px;color:white;text-decoration:none}
-.card a:hover,.btn:hover{background:#7e35c2}
-footer{text-align:center;padding:35px;color:#888;border-top:1px solid #292033}
+body{background:#09070f;color:#fff;font-family:Arial,sans-serif}
+:root{--purple:#a855f7;--light:#c69aff;--panel:#15101f;--border:#38254e}
+header{padding:19px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292033;position:sticky;top:0;background:#0d0915;z-index:10}
+.logo{font-size:26px;font-weight:900;color:var(--light);cursor:pointer}
+nav{display:flex;gap:17px;align-items:center}
+nav a{color:#ddd;text-decoration:none;font-size:13px;cursor:pointer}
+nav a:hover{color:var(--light)}
+button,.btn{border:0;background:var(--purple);color:white;padding:12px 17px;border-radius:8px;cursor:pointer;font-weight:bold;text-decoration:none}
+button:hover,.btn:hover{background:#7e35c2}
+.secondary{background:#292033;border:1px solid #59406f}
+main{min-height:75vh}
+.page{display:none;padding:45px 7%;max-width:1250px;margin:auto}
+.page.active{display:block}
+.hero{text-align:center;padding:85px 15px 65px}
+.hero h1{font-size:clamp(38px,7vw,68px);margin-bottom:17px}
+.purple{color:var(--light)}
+.muted{color:#aaa;line-height:1.7}
+.heading{text-align:center;font-size:32px;margin-bottom:30px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card,.panel{background:var(--panel);border:1px solid var(--border);padding:24px;border-radius:15px}
+.card h3{font-size:21px;margin-bottom:12px}
+.price{font-size:30px;color:var(--light);font-weight:bold;margin:12px 0}
+.card p{padding:10px 0;color:#ccc;border-bottom:1px solid #292033;font-size:14px}
+.card button{width:100%;margin-top:20px}
+.tag{display:inline-block;background:#352044;color:#d8b6ff;padding:6px 10px;border-radius:20px;font-size:11px;margin-bottom:12px}
+.form{max-width:520px;margin:20px auto}
+input,select{width:100%;padding:14px;margin:9px 0 16px;background:#0e0a15;border:1px solid #49345c;color:white;border-radius:8px}
+label{font-size:13px;color:#c9b9d8}
+.form button{width:100%;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px;margin:20px 0}
+.stat{background:#21172d;border:1px solid #49345c;padding:18px;border-radius:12px}
+.stat small{color:#b9a8c9}
+.stat h2{margin-top:9px;color:var(--light)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.notice{background:#241b30;border:1px solid #49345c;padding:14px;border-radius:9px;color:#d3c3e1;line-height:1.6;margin:18px 0;font-size:13px}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #292033;margin-top:40px}
+@media(max-width:650px){
+ header{padding:15px 4%;flex-wrap:wrap;gap:13px}
+ nav{width:100%;justify-content:space-between;gap:8px}
+ nav a{font-size:12px}
+ .page{padding:35px 5%}
+ .hero{padding:60px 12px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">REXO<span>VPS</span></div>
+<div class="logo" onclick="showPage('home')">REXO<span>VPS</span></div>
 <nav>
-<a href="#home">Home</a>
-<a href="#plans">Plans</a>
-<a href="#about">About</a>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('plans')">Plans</a>
+<a onclick="showPage('dashboard')">Dashboard</a>
+<a onclick="showPage('login')">Login</a>
 </nav>
 </header>
 
-<div class="hero" id="home">
-<h1>Your Cloud.<br><span>Your Control.</span></h1>
-<p>Powerful VPS Hosting with simple server management.<br>Choose your perfect cloud server.</p>
-<a href="#plans" class="btn">Explore VPS Plans</a>
-</div>
+<main>
 
-<section id="plans">
-<h2 class="heading">Choose Your <span>VPS Plan</span></h2>
+<!-- HOME -->
+<section id="home" class="page active">
+<div class="hero">
+<span class="tag">NEXT GENERATION CLOUD HOSTING</span>
+<h1>Your Cloud.<br><span class="purple">Your Control.</span></h1>
+<p class="muted">Powerful VPS Hosting with simple server management.<br>Choose your perfect cloud server.</p>
+<button onclick="showPage('plans')" style="margin-top:25px">Explore VPS Plans</button>
+</div>
+<h2 class="heading">Why Choose <span class="purple">REXOVPS?</span></h2>
+<div class="plans">
+<div class="card"><h3>⚡ Performance</h3><p>Flexible server resources for your projects.</p></div>
+<div class="card"><h3>🔒 Security</h3><p>Account and server management interface.</p></div>
+<div class="card"><h3>☁️ Cloud Control</h3><p>Manage your VPS from one dashboard.</p></div>
+</div>
+</section>
+
+<!-- PLANS -->
+<section id="plans" class="page">
+<h2 class="heading">Choose Your <span class="purple">VPS Plan</span></h2>
 <div class="plans">
 <div class="card">
-<h3>FREE</h3>
+<span class="tag">FREE</span>
+<h3>Starter</h3>
 <div class="price">₹0/month</div>
 <p>2 CPU Cores</p><p>4 GB RAM</p><p>40 GB SSD</p>
-<a href="#about">Get Started</a>
+<button onclick="selectFree()">Get Free VPS</button>
 </div>
 <div class="card">
-<h3>STANDARD</h3>
+<span class="tag">STANDARD</span>
+<h3>Professional</h3>
 <div class="price">₹299/month</div>
 <p>4 CPU Cores</p><p>8 GB RAM</p><p>80 GB SSD</p>
-<a href="#about">Choose Plan</a>
+<button onclick="selectPaid('STANDARD')">Choose Plan</button>
 </div>
 <div class="card">
-<h3>HIGH</h3>
+<span class="tag">HIGH</span>
+<h3>Advanced</h3>
 <div class="price">₹599/month</div>
 <p>8 CPU Cores</p><p>32 GB RAM</p><p>240 GB SSD</p>
-<a href="#about">Choose Plan</a>
+<button onclick="selectPaid('HIGH')">Choose Plan</button>
 </div>
 <div class="card">
-<h3>PREMIUM</h3>
+<span class="tag">PREMIUM</span>
+<h3>Extreme</h3>
 <div class="price">₹999/month</div>
 <p>16 CPU Cores</p><p>64 GB RAM</p><p>500 GB SSD</p>
-<a href="#about">Choose Plan</a>
+<button onclick="selectPaid('PREMIUM')">Choose Plan</button>
 </div>
+</div>
+<div class="notice">Plan specifications and prices are proposed examples. Actual server resources depend on available infrastructure.</div>
+</section>
+
+<!-- FREE VPS -->
+<section id="free" class="page">
+<h2 class="heading">Create <span class="purple">Free VPS</span></h2>
+<div class="panel form">
+<p class="muted">Configure your free VPS request.</p>
+<label>Server Name</label>
+<input id="freeName" placeholder="My Free Server">
+<label>Operating System</label>
+<select id="freeOS">
+<option>Ubuntu</option><option>Debian</option>
+<option>Rocky Linux</option><option>CentOS</option>
+</select>
+<label>Server Region</label>
+<select id="freeRegion">
+<option>Automatic / Available Region</option>
+</select>
+<button onclick="createFree()">Continue</button>
+<div class="notice">Demo only: submitting this form will create a sample dashboard entry, not a real VPS.</div>
 </div>
 </section>
 
-<section id="about">
-<h2 class="heading">About <span>REXOVPS</span></h2>
-<p style="text-align:center;color:#aaa;line-height:1.8">
-Next-generation cloud hosting platform.<br>
-Your servers, your control, your freedom.
-</p>
+<!-- SUBSCRIPTION -->
+<section id="subscribe" class="page">
+<h2 class="heading">Choose Your <span class="purple">Subscription</span></h2>
+<div class="panel form">
+<h2 id="selectedPlan">STANDARD PLAN</h2>
+<p class="muted" id="planSpecs">4 CPU Cores • 8 GB RAM • 80 GB SSD</p>
+<div class="price" id="basePrice">₹299/month</div>
+<label>Subscription Duration</label>
+<select id="duration" onchange="updatePrice()">
+<option value="1">1 Month</option>
+<option value="3">3 Months</option>
+<option value="6">6 Months</option>
+<option value="12">12 Months</option>
+</select>
+<div class="notice">
+Selected duration: <strong id="durationText">1 Month</strong><br>
+Total: <strong id="totalPrice">₹299</strong>
+</div>
+<button onclick="subscriptionRequest()">Continue to Checkout</button>
+<div class="notice">No real payment is collected in this demo. A secure payment provider must be connected before accepting payments.</div>
+</div>
 </section>
 
-<footer>© 2026 REXOVPS. All rights reserved.</footer>
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+<h2 class="heading">My <span class="purple">Dashboard</span></h2>
+<div class="panel">
+<h2 id="serverTitle">Welcome to REXOVPS</h2>
+<p class="muted" id="serverInfo">Your server information will appear here.</p>
+<div class="stats">
+<div class="stat"><small>CPU</small><h2 id="cpuValue">--</h2></div>
+<div class="stat"><small>RAM</small><h2 id="ramValue">--</h2></div>
+<div class="stat"><small>Storage</small><h2 id="storageValue">--</h2></div>
+<div class="stat"><small>Status</small><h2 id="serverStatus">OFF</h2></div>
+</div>
+<div class="actions">
+<button onclick="serverAction('RUNNING')">Start</button>
+<button class="secondary" onclick="serverAction('STOPPED')">Stop</button>
+<button class="secondary" onclick="serverAction('RESTARTING')">Restart</button>
+</div>
+<div class="notice" id="serverMessage">Demo controls only. No real server is connected.</div>
+<button class="secondary" onclick="showPage('plans')">Explore More Plans</button>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+<h2 class="heading">REXO<span class="purple">VPS</span> Account</h2>
+<div class="panel form">
+<h2>Login / Signup</h2>
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password">
+<button onclick="loginDemo()">Continue</button>
+<div class="notice">Demo interface only. Real accounts require secure backend authentication.</div>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+<h2 class="heading">Admin <span class="purple">Panel</span></h2>
+<div class="panel">
+<h3>REXOVPS Administration</h3>
+<div class="stats">
+<div class="stat"><small>Plans</small><h2>4</h2></div>
+<div class="stat"><small>Server Status</small><h2>DEMO</h2></div>
+</div>
+<p class="muted">Admin dashboard preview. User management, billing and provisioning require a protected backend and admin authentication.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong class="purple">REXOVPS</strong><br>
+Your Cloud. Your Control.<br>
+© 2026 REXOVPS. All rights reserved.
+</footer>
+
+<script>
+const plans={
+STANDARD:{price:299,cpu:"4 Cores",ram:"8 GB",storage:"80 GB"},
+HIGH:{price:599,cpu:"8 Cores",ram:"32 GB",storage:"240 GB"},
+PREMIUM:{price:999,cpu:"16 Cores",ram:"64 GB",storage:"500 GB"}
+};
+
+let currentPlan="STANDARD";
+let server={name:"",cpu:"--",ram:"--",storage:"--",status:"OFF"};
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+
+function selectFree(){
+showPage("free");
+}
+
+function selectPaid(name){
+currentPlan=name;
+const p=plans[name];
+document.getElementById("selectedPlan").textContent=name+" PLAN";
+document.getElementById("planSpecs").textContent=
+p.cpu+" • "+p.ram+" RAM • "+p.storage+" SSD";
+document.getElementById("basePrice").textContent="₹"+p.price+"/month";
+document.getElementById("duration").value="1";
+updatePrice();
+showPage("subscribe");
+}
+
+function updatePrice(){
+const months=Number(document.getElementById("duration").value);
+const price=plans[currentPlan].price;
+document.getElementById("durationText").textContent=
+months+" Month"+(months>1?"s":"");
+document.getElementById("totalPrice").textContent="₹"+(price*months);
+}
+
+function createFree(){
+const name=document.getElementById("freeName").value.trim();
+if(!name){alert("Please enter a server name.");return;}
+server={
+name:name,
+cpu:"2 Cores",
+ram:"4 GB",
+storage:"40 GB",
+status:"STOPPED"
+};
+updateDashboard();
+showPage("dashboard");
+}
+
+function subscriptionRequest(){
+const months=Number(document.getElementById("duration").value);
+alert("Subscription request preview: "+currentPlan+
+" for "+months+" month(s). Payment is not connected.");
+server={
+name:currentPlan+" Server",
+cpu:plans[currentPlan].cpu,
+ram:plans[currentPlan].ram,
+storage:plans[currentPlan].storage,
+status:"PENDING"
+};
+updateDashboard();
+showPage("dashboard");
+}
+
+function updateDashboard(){
+document.getElementById("serverTitle").textContent=server.name;
+document.getElementById("serverInfo").textContent="Selected VPS plan";
+document.getElementById("cpuValue").textContent=server.cpu;
+document.getElementById("ramValue").textContent=server.ram;
+document.getElementById("storageValue").textContent=server.storage;
+document.getElementById("serverStatus").textContent=server.status;
+}
+
+function serverAction(action){
+if(!server.name){
+alert("Please select a VPS plan first.");
+return;
+}
+if(action==="RESTARTING"){
+server.status="RUNNING";
+document.getElementById("serverMessage").textContent=
+"Demo restart completed. No real server was restarted.";
+}else{
+server.status=action;
+document.getElementById("serverMessage").textContent=
+"Demo status changed to "+action+". No real server is connected.";
+}
+updateDashboard();
+}
+
+function loginDemo(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+if(!email||!password){
+alert("Please enter email and password.");
+return;
+}
+alert("Demo login interface only. Secure account registration is not connected.");
+}
+</script>
+
 </body>
 </html>
